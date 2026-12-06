@@ -1,0 +1,229 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-8);
+  padding: var(--sp-12);
+  background-color: var(--bg-raised);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-control);
+}
+
+.narrow {
+  width: fit-content;
+  min-width: 160px;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-8);
+  flex-wrap: wrap;
+}
+
+.name {
+  font-family: var(--font-mono);
+  font-size: var(--fs-title);
+  font-weight: 600;
+}
+
+.meta {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.address {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+.row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-4);
+  overflow-x: auto;
+  padding-bottom: var(--sp-4);
+}
+
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-4);
+}
+
+.slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--sp-4);
+  min-width: 44px;
+}
+
+.cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: var(--h-control-md);
+  padding: 0 var(--sp-8);
+  background-color: var(--bg-hover);
+  border: 1px solid var(--line-2);
+  border-radius: var(--r-cell);
+  font-family: var(--font-mono);
+  font-size: var(--fs-title);
+  white-space: nowrap;
+  transition: background-color var(--dur-tint) ease, border-color var(--dur-tint) ease;
+}
+
+.stretch {
+  width: 100%;
+}
+
+/* State classes switch the tint on instantly; removing them fades it out over --dur-tint. */
+.changed {
+  background-color: var(--sem-update-soft);
+  border-color: var(--sem-update);
+  transition: none;
+}
+
+.added {
+  background-color: var(--sem-create-soft);
+  border-color: var(--sem-create);
+  transition: none;
+}
+
+.index {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * State grammar, one meaning per color across every structure:
+ *   current  (--exec)        the one element this step is looking at
+ *   visited  (--sem-ref)     already on the path in this run
+ *   changed  (--sem-update)  value written this step
+ *   added    (--sem-create)  just inserted
+ *   removing (--sem-remove)  leaving; turns red before it fades out
+ */
+.current {
+  background-color: var(--exec-soft);
+  border-color: var(--exec);
+  transition: none;
+}
+
+.visited {
+  background-color: var(--sem-ref-soft);
+  border-color: var(--sem-ref-line);
+}
+
+.removing,
+.leaving .cell {
+  background-color: var(--sem-remove-soft);
+  border-color: var(--sem-remove);
+  color: var(--sem-remove);
+  transition: none;
+}
+
+.indexCurrent {
+  color: var(--exec);
+  font-weight: 600;
+}
+
+/* Reserved row above cells for ▼ cursor markers, so cells never shift when one appears. */
+.markers {
+  display: flex;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--sp-16);
+}
+
+.marker {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--sem-ref);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.markerCurrent {
+  color: var(--exec);
+  font-weight: 600;
+}
+
+.label {
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+
+.caption {
+  margin-left: auto;
+  padding: 0 var(--sp-4);
+  border-radius: var(--r-cell);
+  background-color: var(--bg-hover);
+  color: var(--text-2);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+}
+
+.null {
+  color: var(--sem-remove);
+  font-family: var(--font-mono);
+  font-size: var(--fs-meta);
+}
+
+.end {
+  color: var(--text-3);
+  font-size: var(--fs-meta);
+  white-space: nowrap;
+}
+
+.empty {
+  color: var(--text-3);
+  font-size: var(--fs-title);
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-size: var(--fs-title);
+}
+
+.muted {
+  color: var(--text-3);
+}
+
+.secondary {
+  color: var(--text-2);
+}
+
+.leaving {
+  pointer-events: none;
+}
+
+/* A pushed cell sends out one ring as it lands. */
+.pushPulse {
+  animation: push-pulse 650ms ease-out 120ms;
+}
+
+@keyframes push-pulse {
+  from {
+    box-shadow: 0 0 0 0 var(--sem-create);
+  }
+  to {
+    box-shadow: 0 0 0 10px transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pushPulse {
+    animation: none;
+  }
+}
